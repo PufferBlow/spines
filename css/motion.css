@@ -32,9 +32,8 @@
   45% { transform: translateY(-6px) scale(1); opacity: 1; }
 }
 @keyframes pb-ring {
-  0% { box-shadow: 0 0 0 2px var(--pb-ring-gap, #161616), 0 0 0 4px rgba(159, 207, 138, 1); }
-  60% { box-shadow: 0 0 0 2px var(--pb-ring-gap, #161616), 0 0 0 9px rgba(159, 207, 138, 0); }
-  100% { box-shadow: 0 0 0 2px var(--pb-ring-gap, #161616), 0 0 0 4px rgba(159, 207, 138, 0); }
+  0% { box-shadow: 0 0 0 2px var(--pb-ring-gap, #161616), 0 0 0 4px rgb(159, 207, 138), 0 0 0 4px rgba(159, 207, 138, 0.6); }
+  60%, 100% { box-shadow: 0 0 0 2px var(--pb-ring-gap, #161616), 0 0 0 4px rgb(159, 207, 138), 0 0 0 9px rgba(159, 207, 138, 0); }
 }
 @keyframes pb-bristle {
   0%, 100% { transform: scale(0.86); opacity: 0.7; }
@@ -43,7 +42,8 @@
 .pb-anim-pop { animation: pb-pop var(--motion-puff) var(--motion-ease-puff); }
 .pb-anim-spike { animation: pb-spike 0.55s var(--motion-ease-out) forwards; }
 .pb-anim-rise { animation: pb-rise 1.2s ease-in-out infinite; }
-.pb-anim-speaking { animation: pb-ring 1.4s ease-out infinite; }
+/* The ring itself stays for as long as someone speaks (also with reduced motion); only the pulse around it moves. */
+.pb-anim-speaking { box-shadow: 0 0 0 2px var(--pb-ring-gap, #161616), 0 0 0 4px rgb(159, 207, 138); animation: pb-ring 1.4s ease-out infinite; }
 .pb-anim-bristle { animation: pb-bristle 1.6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {

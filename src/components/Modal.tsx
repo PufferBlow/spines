@@ -6,7 +6,7 @@ export interface ModalProps {
   onClose: () => void;
   title: string;
   description?: string;
-  children: ReactNode;
+  children?: ReactNode;
   footer?: ReactNode;
   size?: "sm" | "md" | "lg";
 }
@@ -26,7 +26,7 @@ export function Modal({ isOpen, onClose, title, description, children, footer, s
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
-        <div className="text-sm text-text">{children}</div>
+        {children && <div className="text-sm text-text">{children}</div>}
         {footer && <DialogFooter>{footer}</DialogFooter>}
       </DialogContent>
     </Dialog>

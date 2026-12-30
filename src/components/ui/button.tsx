@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "../../lib/utils";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "success" | "warning" | "link" | "plain";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "destructive" | "success" | "warning" | "link" | "plain";
 export type ButtonSize = "sm" | "md" | "lg" | "icon-xs" | "icon-sm" | "icon" | "none";
 
 const shape =
@@ -17,6 +17,8 @@ export const buttonVariants = cva("", {
       secondary: `${shape} bg-surface-secondary text-text hover:bg-surface-tertiary active:scale-[0.97]`,
       ghost: `${shape} border border-border bg-transparent text-text hover:bg-surface-secondary`,
       danger: `${shape} bg-error/14 text-error-text hover:bg-error/22 active:scale-[0.97]`,
+      // The final yes to something that can't be undone. `danger` only leads there. Darkened so white text reads on it.
+      destructive: `${shape} bg-[color-mix(in_srgb,var(--color-error)_80%,black)] text-on-error hover:bg-[color-mix(in_srgb,var(--color-error)_90%,black)] active:scale-[0.97]`,
       warning: `${shape} bg-warning/14 text-warning hover:bg-warning/22 active:scale-[0.97]`,
       success: `${shape} bg-success/14 text-success hover:bg-success/22 active:scale-[0.97]`,
       link: "cursor-pointer border-0 bg-transparent p-0 text-text underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:opacity-40",

@@ -27,7 +27,7 @@ export function DialogContent({
         <DialogPrimitive.Content
           data-slot="dialog-content"
           aria-modal="true"
-          className={plain ? cn("outline-none", className) : cn("w-full max-w-md rounded-xl bg-surface-tertiary p-6 shadow-modal outline-none", className)}
+          className={plain ? cn("outline-none", className) : cn("max-h-full w-full max-w-md overflow-y-auto rounded-xl bg-surface-tertiary p-6 shadow-modal outline-none", className)}
           {...props}
         />
       </DialogOverlay>
@@ -48,5 +48,5 @@ export function DialogTitle({ className, ...props }: ComponentProps<typeof Dialo
 }
 
 export function DialogDescription({ className, ...props }: ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("pb-meta m-0 mt-1.5 text-sm", className)} {...props} />;
+  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("m-0 mt-1.5 text-sm text-text-tertiary", className)} {...props} />;
 }
