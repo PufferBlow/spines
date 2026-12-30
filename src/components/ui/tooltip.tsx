@@ -12,7 +12,7 @@ export function TooltipContent({ className, sideOffset = 8, ...props }: Componen
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         sideOffset={sideOffset}
-        className={cn("z-[80] max-w-[280px] rounded-sm bg-primary px-2.5 py-[7px] text-[12.5px] font-semibold leading-snug text-on-primary animate-in fade-in-0", className)}
+        className={cn("z-[80] max-w-[280px] rounded-sm bg-primary px-2.5 py-[7px] text-xs font-semibold leading-snug text-on-primary animate-in fade-in-0", className)}
         {...props}
       />
     </TooltipPrimitive.Portal>

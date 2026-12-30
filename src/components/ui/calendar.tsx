@@ -17,10 +17,10 @@ export function Calendar({ className, classNames, components, ...props }: Compon
         button_previous: navButton,
         button_next: navButton,
         month_caption: "mb-2 flex h-7 items-center",
-        caption_label: "pb-label-button text-[13px] text-text",
+        caption_label: "pb-label-button text-sm text-text",
         month_grid: "w-full border-collapse",
         weekdays: "grid grid-cols-7",
-        weekday: "pb-section-label py-1 text-center text-[10.5px] text-text-muted",
+        weekday: "pb-section-label py-1 text-center text-xs text-text-muted",
         week: "mt-0.5 grid grid-cols-7",
         day: "p-0 text-center",
         ...classNames,
@@ -44,7 +44,7 @@ function CalendarDayButton({ day: _day, modifiers, className, ...props }: Compon
     <button
       ref={ref}
       className={cn(
-        "grid h-8 w-full cursor-pointer place-items-center rounded-sm border-0 bg-transparent p-0 text-[13px] tabular-nums text-text-body transition-colors duration-(--motion-fast) hover:bg-active disabled:cursor-not-allowed disabled:opacity-30",
+        "grid h-8 w-full cursor-pointer place-items-center rounded-sm border-0 bg-transparent p-0 text-sm tabular-nums text-text-body transition-colors duration-(--motion-fast) hover:bg-active disabled:cursor-not-allowed disabled:opacity-30",
         modifiers.outside && "text-text-muted",
         modifiers.today && "shadow-[inset_0_0_0_1px_var(--color-border)]",
         modifiers.selected && "bg-text font-semibold text-on-primary hover:bg-text",

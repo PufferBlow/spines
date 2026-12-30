@@ -10,7 +10,7 @@ export function CommandInput({ className, ...props }: ComponentProps<typeof Comm
   return (
     <CommandPrimitive.Input
       data-slot="command-input"
-      className={cn("w-full border-0 border-b border-border bg-transparent px-4 py-3 text-[15px] text-text outline-none placeholder:text-text-muted", className)}
+      className={cn("w-full border-0 border-b border-border bg-transparent px-4 py-3 text-base text-text outline-none placeholder:text-text-muted", className)}
       {...props}
     />
   );
@@ -21,7 +21,7 @@ export function CommandList({ className, ...props }: ComponentProps<typeof Comma
 }
 
 export function CommandEmpty({ className, ...props }: ComponentProps<typeof CommandPrimitive.Empty>) {
-  return <CommandPrimitive.Empty data-slot="command-empty" className={cn("px-2.5 py-2 text-[13px] text-text-muted", className)} {...props} />;
+  return <CommandPrimitive.Empty data-slot="command-empty" className={cn("px-2.5 py-2 text-sm text-text-muted", className)} {...props} />;
 }
 
 export function CommandItem({ className, ...props }: ComponentProps<typeof CommandPrimitive.Item>) {

@@ -18,7 +18,7 @@ export function HostPill({ host, state = "verified", children }: { host: string;
   return (
     <Badge
       title={state === "unverified" ? "This instance has not been verified" : state === "blocked" ? "This instance is blocked" : undefined}
-      className={`h-5 gap-0 font-normal text-[11.5px] leading-none ${style}`}
+      className={`h-5 gap-0 font-normal text-xs leading-none ${style}`}
     >
       @{host}
       {children}

@@ -10,6 +10,13 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono", Monaco,
     Inconsolata, "Roboto Mono", "Source Code Pro", monospace;
 
+  /* The five text sizes: 12, 14, 16, 20 and 28. Nothing in between. */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+
   /* Black and white for the surfaces and the accent (the Switchyard Mockups Mono sheet's values).
      Colour is kept where it means something: green for online and success, red for errors and badges,
      amber for warnings and idle, blue for information. */
@@ -21,8 +28,8 @@
   --color-surface-tertiary: #2a2a2a;
   --color-text: #f2f2f2;
   --color-text-secondary: #e0e0e0;
-  --color-text-tertiary: #9a9a9a;
-  --color-text-muted: #707070;
+  --color-text-tertiary: #a8a8a8;
+  --color-text-muted: #8c8c8c;
   --color-border: rgba(242, 242, 242, 0.14);
   --color-border-secondary: rgba(242, 242, 242, 0.08);
   --color-primary: #ffffff;
@@ -32,7 +39,7 @@
   --color-error: #e2654f;
   --color-info: #8cc9d6;
   --color-text-body: #dadada;
-  --color-text-faint: #555555;
+  --color-text-faint: #6b6b6b;
   --color-error-text: #ef8a75;
 
   /* Identity colours belong to people and spaces only: avatars, server icons, banners, role tags.
@@ -67,7 +74,7 @@
   --color-secondary: #1f1f1f;
   --color-secondary-foreground: #f2f2f2;
   --color-muted: #1f1f1f;
-  --color-muted-foreground: #9a9a9a;
+  --color-muted-foreground: #a8a8a8;
   --color-accent: #1f1f1f;
   --color-accent-foreground: #f2f2f2;
   --color-destructive: #e2654f;

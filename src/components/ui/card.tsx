@@ -24,7 +24,7 @@ export function CardTitle({ className, ...props }: ComponentProps<"h2">) {
 }
 
 export function CardDescription({ className, ...props }: ComponentProps<"p">) {
-  return <p data-slot="card-description" className={cn("m-0 mt-1 text-[13px] text-text-tertiary", className)} {...props} />;
+  return <p data-slot="card-description" className={cn("m-0 mt-1 text-sm text-text-tertiary", className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: ComponentProps<"div">) {
