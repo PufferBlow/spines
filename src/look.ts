@@ -155,7 +155,7 @@ function linksOf(raw: unknown): ProfileLink[] {
   return raw
     .flatMap((link: Partial<ProfileLink> | null) => {
       const url = safeLinkUrl(link?.url);
-      return url ? [{ url, label: typeof link?.label === "string" ? link.label.trim().slice(0, LIMITS.link_label) : "" }] : [];
+      return url ? [{ label: typeof link?.label === "string" ? link.label.trim().slice(0, LIMITS.link_label) : "", url }] : [];
     })
     .slice(0, LIMITS.links);
 }
@@ -286,11 +286,11 @@ export function lookOf(
     settings.card_theme === "duo"
       ? `linear-gradient(180deg, ${cardTop} 0%, ${mix(hex2, 22)} 100%)`
       : settings.card_theme === "fade"
-        ? `linear-gradient(180deg, ${cardTop} 0%, #161616 85%)`
+        ? `linear-gradient(180deg, ${cardTop} 0%, #1a1a1a 85%)`
         : cardTop;
   const pattern = settings.banner_pattern ?? derived.pattern;
   // A second colour someone picked shows under any pattern; one that was only derived shows where two colours are asked for.
-  const banner = pattern !== "duo" && settings.tone2 ? bannerCss(hex, pattern, "16% 130%", hex2) : bannerChoiceCss(pattern, hex, hex2, "16% 130%");
+  const banner = pattern !== "duo" && pattern !== "plain" && settings.tone2 ? bannerCss(hex, pattern, "16% 130%", hex2) : bannerChoiceCss(pattern, hex, hex2, "16% 130%");
 
   const gap = `0 0 0 6px ${cardTop}`;
   const ring = settings.frame === "ring" ? `0 0 0 4px ${cardTop}, 0 0 0 8px ${hex}` : settings.frame === "bubbles" ? `0 0 0 4px ${cardTop}, 0 0 0 6px ${hex}` : settings.frame === "glow" ? `0 0 0 3px ${hex}, 0 0 22px 4px ${hex}` : gap;
