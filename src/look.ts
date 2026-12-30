@@ -139,10 +139,12 @@ const pickOrNull = <T extends string>(allowed: readonly T[], value: unknown): T 
 
 /** The address as it may be linked to, or null when it is not a plain http(s) one. */
 export function safeLinkUrl(value: unknown): string | null {
-  if (typeof value !== "string" || value.length > LIMITS.link_url) return null;
+  if (typeof value !== "string") return null;
   try {
     const url = new URL(value.trim());
-    return (url.protocol === "https:" || url.protocol === "http:") && url.hostname && !url.username && !url.password ? url.href : null;
+    // Writing an address out in full can make it longer, and the instance measures the result.
+    const usable = (url.protocol === "https:" || url.protocol === "http:") && url.hostname && !url.username && !url.password && url.href.length <= LIMITS.link_url;
+    return usable ? url.href : null;
   } catch {
     return null;
   }
