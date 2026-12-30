@@ -24,10 +24,6 @@
   --color-border-secondary: rgba(242, 242, 242, 0.08);
   --color-primary: #ffffff;
   --color-primary-hover: #e6e6e6;
-  --color-secondary: #9a9a9a;
-  --color-secondary-hover: #f2f2f2;
-  --color-accent: #ffffff;
-  --color-accent-hover: #e6e6e6;
   --color-success: #9fd487;
   --color-warning: #e6c15c;
   --color-error: #e2654f;
@@ -55,6 +51,25 @@
   --color-on-warning: #000000;
   --color-on-error: #ffffff;
   --color-on-info: #000000;
+
+
+  /* The names shadcn/ui components expect, pointing at the same values. `secondary`, `muted` and `accent` are
+     surfaces here (the last is what a hovered item sits on), not colours. */
+  --color-foreground: #f2f2f2;
+  --color-card: #121212;
+  --color-card-foreground: #f2f2f2;
+  --color-popover: #2a2a2a;
+  --color-popover-foreground: #f2f2f2;
+  --color-primary-foreground: #000000;
+  --color-secondary: #1f1f1f;
+  --color-secondary-foreground: #f2f2f2;
+  --color-muted: #1f1f1f;
+  --color-muted-foreground: #9a9a9a;
+  --color-accent: #1f1f1f;
+  --color-accent-foreground: #f2f2f2;
+  --color-destructive: #e2654f;
+  --color-input: rgba(242, 242, 242, 0.14);
+  --color-ring: #ffffff;
 
   --color-shadow-base: rgba(0, 0, 0, 0.22);
   --color-shadow-strong: rgba(0, 0, 0, 0.34);

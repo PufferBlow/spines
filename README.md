@@ -25,9 +25,10 @@ css/           the shared stylesheet pieces
 src/           the code
   identity.ts    colour, fish and banner from a handle (the hash must never change: people would change colour)
   puff.ts        puff reactions; spaceIcon.ts space icons; look.ts the profile card's look and settings
-  components/    PuffFace, PufferblowBrand, RoleBadge, RoleTag, HostPill, SpaceIcon, Tooltip, TitleTooltips, Button,
-                 Card, Input, Modal, Badge, ProgressBar, Spinner, Skeleton, EmptyState, ErrorState, LoadingState,
-                 Preload
+  components/ui/ the shadcn/ui components (Radix), in the Pufferblow look: Button, Dialog, Select, Popover, ...
+  components/    Pufferblow's own pieces and the wrappers over ui/: Modal, Tooltip, TitleTooltips, EmptyState,
+                 ErrorState, LoadingState, ProgressBar, HostPill, PuffFace, RoleBadge, RoleTag, SpaceIcon, Preload
+  lib/utils.ts   cn(), which joins class names; components.json is the shadcn CLI's settings
   assetUrl.ts    how the app turns an uploaded picture's path into an address (AssetUrlContext)
 specs/         the design sheets, as they were made (open them in a browser)
   design-language.html   the design language

@@ -1,5 +1,6 @@
 import { AlertCircle } from "lucide-react";
-import { Button } from "./Button";
+import { Button } from "./ui/button";
+import { Empty, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from "./ui/empty";
 
 export interface ErrorStateProps {
   title?: string;
@@ -9,17 +10,19 @@ export interface ErrorStateProps {
 
 export function ErrorState({ title = "Something went wrong", message, onRetry }: ErrorStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-center">
-      <div className="mb-4 rounded-full border border-border-secondary bg-surface p-3">
+    <Empty className="gap-1">
+      <EmptyMedia className="mb-3 rounded-full border border-border-secondary bg-surface p-3">
         <AlertCircle className="h-6 w-6 text-error" />
-      </div>
-      <h3 className="text-base font-medium text-text">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-text-secondary">{message}</p>
+      </EmptyMedia>
+      <EmptyTitle className="font-sans text-base font-medium">{title}</EmptyTitle>
+      <EmptyDescription className="max-w-sm text-sm text-text-secondary">{message}</EmptyDescription>
       {onRetry && (
-        <Button variant="secondary" size="sm" className="mt-4" onClick={onRetry}>
-          Try again
-        </Button>
+        <EmptyContent className="mt-3">
+          <Button variant="secondary" size="sm" onClick={onRetry}>
+            Try again
+          </Button>
+        </EmptyContent>
       )}
-    </div>
+    </Empty>
   );
 }

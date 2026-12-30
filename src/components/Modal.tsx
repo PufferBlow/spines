@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import type { ReactNode } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./ui/dialog";
 
 export interface ModalProps {
   isOpen: boolean;
@@ -17,38 +17,18 @@ const sizeClasses = {
   lg: "max-w-lg",
 };
 
+/** The usual dialog: a title, a body and a row of actions. Escape or a press outside closes it. */
 export function Modal({ isOpen, onClose, title, description, children, footer, size = "md" }: ModalProps) {
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const titleId = useId();
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
-  return createPortal(
-    <div
-      ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-      onMouseDown={(e) => {
-        if (e.target === overlayRef.current) onClose();
-      }}
-    >
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className={`w-full ${sizeClasses[size]} rounded-xl bg-surface-tertiary p-6 shadow-modal`}>
-        <div className="mb-4">
-          <h2 id={titleId} className="pb-title">{title}</h2>
-          {description && <p className="pb-meta mt-1.5 text-[13px]">{description}</p>}
-        </div>
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className={sizeClasses[size]} {...(description ? {} : { "aria-describedby": undefined })}>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          {description && <DialogDescription>{description}</DialogDescription>}
+        </DialogHeader>
         <div className="text-sm text-text">{children}</div>
-        {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
-      </div>
-    </div>,
-    document.body,
+        {footer && <DialogFooter>{footer}</DialogFooter>}
+      </DialogContent>
+    </Dialog>
   );
 }

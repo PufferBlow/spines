@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Badge } from "./ui/badge";
 
 export type HostState = "verified" | "unverified" | "blocked";
 
@@ -15,12 +16,12 @@ export function HostPill({ host, state = "verified", children }: { host: string;
         ? "bg-transparent text-text-tertiary shadow-[inset_0_0_0_1px_rgba(242,242,242,0.25)]"
         : "bg-surface-secondary text-text-tertiary";
   return (
-    <span
+    <Badge
       title={state === "unverified" ? "This instance has not been verified" : state === "blocked" ? "This instance is blocked" : undefined}
-      className={`inline-flex h-5 items-center rounded-pill px-2 text-[11.5px] leading-none ${style}`}
+      className={`h-5 gap-0 font-normal text-[11.5px] leading-none ${style}`}
     >
       @{host}
       {children}
-    </span>
+    </Badge>
   );
 }
