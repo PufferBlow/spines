@@ -14,7 +14,7 @@ export function EmptyTitle({ className, ...props }: ComponentProps<"h3">) {
 }
 
 export function EmptyDescription({ className, ...props }: ComponentProps<"p">) {
-  return <p data-slot="empty-description" className={cn("m-0 max-w-[280px] text-[13px] text-text-tertiary", className)} {...props} />;
+  return <p data-slot="empty-description" className={cn("m-0 max-w-[280px] text-sm text-text-tertiary", className)} {...props} />;
 }
 
 export function EmptyContent({ className, ...props }: ComponentProps<"div">) {

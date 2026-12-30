@@ -15,7 +15,7 @@ export function Toaster(props: ToasterProps) {
         unstyled: true,
         classNames: {
           toast: "flex w-full justify-center",
-          title: "rounded-lg bg-surface-tertiary px-4 py-2.5 text-[13.5px] font-semibold text-text shadow-popover",
+          title: "rounded-lg bg-surface-tertiary px-4 py-2.5 text-sm font-semibold text-text shadow-popover",
           error: "[&_[data-title]]:text-error-text [&_[data-title]]:shadow-[inset_0_0_0_1px_rgba(226,101,79,0.4),var(--shadow-popover)]",
         },
       }}

@@ -48,5 +48,5 @@ export function DialogTitle({ className, ...props }: ComponentProps<typeof Dialo
 }
 
 export function DialogDescription({ className, ...props }: ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("pb-meta m-0 mt-1.5 text-[13px]", className)} {...props} />;
+  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("pb-meta m-0 mt-1.5 text-sm", className)} {...props} />;
 }

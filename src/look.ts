@@ -126,8 +126,8 @@ export interface NameStyle {
 
 const NAME_STYLES: Record<NameFont, NameStyle> = {
   marcellus: { font: "400 28px/1.1 var(--pb-font-display)", fontSmall: "400 16px/1.2 var(--pb-font-display)", letterSpacing: "0", textTransform: "none" },
-  barlow: { font: "700 25px/1.1 var(--pb-font-body)", fontSmall: "700 14.5px/1.2 var(--pb-font-body)", letterSpacing: "0", textTransform: "none" },
-  condensed: { font: "700 27px/1 var(--pb-font-label)", fontSmall: "700 15px/1.2 var(--pb-font-label)", letterSpacing: "0.06em", textTransform: "uppercase" },
+  barlow: { font: "700 25px/1.1 var(--pb-font-body)", fontSmall: "600 16px/1.2 var(--pb-font-body)", letterSpacing: "0", textTransform: "none" },
+  condensed: { font: "700 27px/1 var(--pb-font-label)", fontSmall: "700 16px/1.2 var(--pb-font-label)", letterSpacing: "0.06em", textTransform: "uppercase" },
 };
 
 export interface Look {

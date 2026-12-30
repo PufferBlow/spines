@@ -18,7 +18,7 @@ export function TableRow({ className, ...props }: ComponentProps<"tr">) {
 }
 
 export function TableHead({ className, ...props }: ComponentProps<"th">) {
-  return <th data-slot="table-head" className={cn("border-b border-border-secondary px-5 py-2.5 font-heading text-[11.5px] font-semibold uppercase tracking-[0.12em] text-text-muted", className)} {...props} />;
+  return <th data-slot="table-head" className={cn("border-b border-border-secondary px-5 py-2.5 text-xs font-semibold text-text-muted", className)} {...props} />;
 }
 
 export function TableCell({ className, ...props }: ComponentProps<"td">) {

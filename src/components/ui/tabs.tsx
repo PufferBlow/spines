@@ -15,7 +15,7 @@ export function TabsTrigger({ className, variant = "default", ...props }: Compon
       data-slot="tabs-trigger"
       className={cn(
         variant === "default" &&
-          "pb-label-button inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-sm border-0 bg-transparent px-3 text-[11.5px] text-text-tertiary transition-colors duration-(--motion-fast) hover:bg-active hover:text-text data-[state=active]:bg-text data-[state=active]:text-on-primary",
+          "pb-label-button inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-sm border-0 bg-transparent px-3 text-xs text-text-tertiary transition-colors duration-(--motion-fast) hover:bg-active hover:text-text data-[state=active]:bg-text data-[state=active]:text-on-primary",
         className,
       )}
       {...props}

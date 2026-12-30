@@ -11,7 +11,7 @@ export function SelectTrigger({ className, children, ...props }: ComponentProps<
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "group inline-flex h-9 min-w-0 cursor-pointer items-center justify-between gap-2.5 rounded-md border-0 bg-surface-secondary px-3 text-left text-[13px] text-text outline-none hover:bg-hover focus-visible:shadow-[0_0_0_2px_var(--color-background-secondary),0_0_0_4px_var(--color-text)] disabled:cursor-not-allowed disabled:opacity-50",
+        "group inline-flex h-9 min-w-0 cursor-pointer items-center justify-between gap-2.5 rounded-md border-0 bg-surface-secondary px-3 text-left text-sm text-text outline-none hover:bg-hover focus-visible:shadow-[0_0_0_2px_var(--color-background-secondary),0_0_0_4px_var(--color-text)] disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
@@ -46,7 +46,7 @@ export function SelectItem({ className, children, ...props }: ComponentProps<typ
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "flex cursor-pointer select-none items-center justify-between gap-3 whitespace-nowrap rounded-sm px-2.5 py-2 text-[13px] text-text-body outline-none data-[highlighted]:bg-active data-[highlighted]:text-text data-[state=checked]:font-semibold",
+        "flex cursor-pointer select-none items-center justify-between gap-3 whitespace-nowrap rounded-sm px-2.5 py-2 text-sm text-text-body outline-none data-[highlighted]:bg-active data-[highlighted]:text-text data-[state=checked]:font-semibold",
         className,
       )}
       {...props}

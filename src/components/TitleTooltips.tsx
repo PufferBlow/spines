@@ -115,7 +115,7 @@ function Tip({ text, rect }: Shown) {
       ref={box}
       role="tooltip"
       style={{ left: place?.left ?? 0, top: place?.top ?? 0, visibility: place ? "visible" : "hidden" }}
-      className="pointer-events-none fixed z-[80] max-w-[280px] rounded-sm bg-primary px-2.5 py-[7px] text-[12.5px] font-semibold leading-snug text-on-primary"
+      className="pointer-events-none fixed z-[80] max-w-[280px] rounded-sm bg-primary px-2.5 py-[7px] text-xs font-semibold leading-snug text-on-primary"
     >
       {text}
     </div>,
