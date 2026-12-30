@@ -1,19 +1,4 @@
-import type { CSSProperties } from "react";
-
-/** A resting placeholder: the pulse stops for people who ask for less motion. */
-const BASE = "animate-pulse rounded-sm bg-surface-tertiary motion-reduce:animate-none";
-
-export interface SkeletonProps {
-  className?: string;
-  style?: CSSProperties;
-  /** A round placeholder (an avatar). */
-  circle?: boolean;
-}
-
-/** One placeholder block. Size it with classes: `<Skeleton className="h-3 w-24" />`. */
-export function Skeleton({ className = "", style, circle }: SkeletonProps) {
-  return <div aria-hidden="true" className={`${BASE} ${circle ? "rounded-full" : ""} ${className}`} style={style} />;
-}
+import { Skeleton } from "./ui/skeleton";
 
 /** Widths cycled through so stacked lines do not form a block. */
 const WIDTHS = ["w-3/4", "w-1/2", "w-2/3", "w-5/6", "w-2/5", "w-3/5"];

@@ -1,20 +1,23 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Button } from "./Button";
+import { Button } from "./ui/button";
 import { EmptyState } from "./EmptyState";
 import { HostPill } from "./HostPill";
 import { RoleTag } from "./RoleTag";
 import { Tooltip } from "./Tooltip";
 
 describe("design primitives", () => {
-  it("describes a tooltip's trigger with its label", () => {
+  it("describes a tooltip's trigger with its label once the trigger has focus", async () => {
     render(
       <Tooltip label="Night Shift · kiln.social">
         <button>trigger</button>
       </Tooltip>,
     );
-    expect(screen.getByRole("tooltip")).toHaveTextContent("Night Shift · kiln.social");
-    expect(screen.getByText("trigger").parentElement).toHaveAttribute("aria-describedby", screen.getByRole("tooltip").id);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    act(() => screen.getByRole("button", { name: "trigger" }).focus());
+    const tip = await screen.findByRole("tooltip");
+    expect(tip).toHaveTextContent("Night Shift · kiln.social");
+    expect(screen.getByRole("button", { name: "trigger" })).toHaveAttribute("aria-describedby", tip.id);
   });
 
   it("shows a remote host with its @, and marks the unverified and blocked ones", () => {

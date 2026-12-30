@@ -7,6 +7,13 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono", Monaco,
     Inconsolata, "Roboto Mono", "Source Code Pro", monospace;
 
+  /* The five text sizes: 12, 14, 16, 20 and 28. Nothing in between. */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+
   /* Black and white for the surfaces and the accent (the Switchyard Mockups Mono sheet's values).
      Colour is kept where it means something: green for online and success, red for errors and badges,
      amber for warnings and idle, blue for information. */
@@ -18,22 +25,18 @@
   --color-surface-tertiary: #2a2a2a;
   --color-text: #f2f2f2;
   --color-text-secondary: #e0e0e0;
-  --color-text-tertiary: #9a9a9a;
-  --color-text-muted: #707070;
+  --color-text-tertiary: #a8a8a8;
+  --color-text-muted: #8c8c8c;
   --color-border: rgba(242, 242, 242, 0.14);
   --color-border-secondary: rgba(242, 242, 242, 0.08);
   --color-primary: #ffffff;
   --color-primary-hover: #e6e6e6;
-  --color-secondary: #9a9a9a;
-  --color-secondary-hover: #f2f2f2;
-  --color-accent: #ffffff;
-  --color-accent-hover: #e6e6e6;
   --color-success: #9fd487;
   --color-warning: #e6c15c;
   --color-error: #e2654f;
   --color-info: #8cc9d6;
   --color-text-body: #dadada;
-  --color-text-faint: #555555;
+  --color-text-faint: #6b6b6b;
   --color-error-text: #ef8a75;
 
   /* Identity colours belong to people and spaces only: avatars, server icons, banners, role tags.
@@ -55,6 +58,25 @@
   --color-on-warning: #000000;
   --color-on-error: #ffffff;
   --color-on-info: #000000;
+
+
+  /* The names shadcn/ui components expect, pointing at the same values. `secondary`, `muted` and `accent` are
+     surfaces here (the last is what a hovered item sits on), not colours. */
+  --color-foreground: #f2f2f2;
+  --color-card: #121212;
+  --color-card-foreground: #f2f2f2;
+  --color-popover: #2a2a2a;
+  --color-popover-foreground: #f2f2f2;
+  --color-primary-foreground: #000000;
+  --color-secondary: #1f1f1f;
+  --color-secondary-foreground: #f2f2f2;
+  --color-muted: #1f1f1f;
+  --color-muted-foreground: #a8a8a8;
+  --color-accent: #1f1f1f;
+  --color-accent-foreground: #f2f2f2;
+  --color-destructive: #e2654f;
+  --color-input: rgba(242, 242, 242, 0.14);
+  --color-ring: #ffffff;
 
   --color-shadow-base: rgba(0, 0, 0, 0.22);
   --color-shadow-strong: rgba(0, 0, 0, 0.34);

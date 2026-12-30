@@ -29,3 +29,10 @@ describe("space icons", () => {
     expect(box.style.background).not.toBe("");
   });
 });
+
+describe("SpaceIcon spacing", () => {
+  it("is a share of the icon's own size, so a wide parent cannot stretch it", () => {
+    const { container } = render(<SpaceIcon id="x" name="Reef" look={{ iconStyle: "crop" }} size={50} />);
+    expect((container.firstElementChild as HTMLElement).style.padding).toBe("6px 0px 0px 8px");
+  });
+});

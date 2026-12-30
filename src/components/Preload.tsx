@@ -32,7 +32,7 @@ export function Preload({ status = "Checking for updates…", leaving = false }:
         className="size-[168px] select-none"
       />
       <div className="flex flex-col items-center gap-2">
-        <span className="font-display text-3xl leading-none">Pufferblow</span>
+        <span className="font-display text-2xl leading-none">Pufferblow</span>
         <span className="text-sm text-text-tertiary">{status}</span>
       </div>
     </div>
