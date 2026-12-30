@@ -2,11 +2,11 @@ import type { CSSProperties } from "react";
 import { identity, patternUrl, TONE_HEX, type Tone } from "../identity";
 import { spaceIconStyle, spaceInitials, type SpaceIconStyle } from "../spaceIcon";
 
-const LAYOUT: Record<SpaceIconStyle, { place: string; pad: string; fs: number; deco: string | null; letters: 1 | 2 | 0 }> = {
-  initials: { place: "center", pad: "0", fs: 38, deco: null, letters: 2 },
-  crop: { place: "start start", pad: "12% 0 0 16%", fs: 40, deco: "crop", letters: 1 },
-  bubble: { place: "center", pad: "6% 6% 0 0", fs: 32, deco: "ring", letters: 1 },
-  school: { place: "center", pad: "0", fs: 30, deco: "school", letters: 0 },
+const LAYOUT: Record<SpaceIconStyle, { place: string; /** Shares of the icon's size (top, right, bottom, left): a CSS percentage would follow the parent's width instead. */ pad: readonly number[]; fs: number; deco: string | null; letters: 1 | 2 | 0 }> = {
+  initials: { place: "center", pad: [0, 0, 0, 0], fs: 38, deco: null, letters: 2 },
+  crop: { place: "start start", pad: [0.12, 0, 0, 0.16], fs: 40, deco: "crop", letters: 1 },
+  bubble: { place: "center", pad: [0.06, 0.06, 0, 0], fs: 32, deco: "ring", letters: 1 },
+  school: { place: "center", pad: [0, 0, 0, 0], fs: 30, deco: "school", letters: 0 },
 };
 
 export interface SpaceIconProps {
@@ -43,7 +43,7 @@ export function SpaceIcon({ id, name, src, look: chosen, size = 48, radius, clas
         background: TONE_HEX[chosen?.tone ?? identity(id).tone],
         containerType: "size",
         placeItems: look.place,
-        padding: look.pad,
+        padding: look.pad.map((share) => `${share * size}px`).join(" "),
         boxSizing: "border-box",
       }}
     >
