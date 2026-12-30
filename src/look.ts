@@ -1,4 +1,4 @@
-import { bannerCss, EXPRESSIONS, identity, TONE_HEX, TONES, type BannerPattern, type Expression, type Tone } from "./identity";
+import { bannerChoiceCss, EXPRESSIONS, identity, TONE_HEX, TONES, type BannerPattern, type BannerScene, type Expression, type Tone } from "./identity";
 
 /**
  * How a person has chosen to look (the profile settings the instance stores) and what that turns
@@ -11,7 +11,7 @@ export type Frame = "none" | "ring" | "spines" | "bubbles";
 export type CardTheme = "mono" | "tinted" | "duo";
 export type NameFont = "marcellus" | "barlow" | "condensed";
 export type Motion = "puff" | "still";
-export type BannerChoice = BannerPattern | "duo";
+export type BannerChoice = BannerPattern | BannerScene | "duo";
 export type SectionName = "play" | "mains" | "accounts" | "badges";
 
 export interface ProfileSettings {
@@ -58,6 +58,12 @@ export const BANNER_CHOICES: ReadonlyArray<{ id: BannerChoice; label: string }> 
   { id: "burst", label: "Spike burst" },
   { id: "halftone", label: "Halftone" },
   { id: "crowd", label: "Fish crowd" },
+  { id: "bubbles", label: "Bubbles" },
+  { id: "school", label: "School" },
+  { id: "peek", label: "Peeking fish" },
+  { id: "fish", label: "Big fish" },
+  { id: "rings", label: "Rings" },
+  { id: "plain", label: "Plain" },
   { id: "duo", label: "Gradient" },
 ];
 export const NAME_FONTS: ReadonlyArray<{ id: NameFont; label: string }> = [
@@ -173,7 +179,7 @@ export function lookOf(
   const cardBackground =
     settings.card_theme === "duo" ? `linear-gradient(180deg, ${cardTop} 0%, ${mix(hex2, 22)} 100%)` : cardTop;
   const pattern = settings.banner_pattern ?? derived.pattern;
-  const banner = pattern === "duo" ? `linear-gradient(120deg, ${hex} 0%, ${hex2} 100%)` : bannerCss(hex, pattern, pattern === "crowd" ? undefined : "16% 130%");
+  const banner = bannerChoiceCss(pattern, hex, hex2, "16% 130%");
 
   const ring = {
     none: `0 0 0 6px ${cardTop}`,

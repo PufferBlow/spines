@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bannerCss, defaultAvatarUrl, EXPRESSIONS, fishUrl, identity, TONES, TONE_HEX } from "./identity";
+import { BANNER_SCENES, bannerChoiceCss, bannerCss, defaultAvatarUrl, EXPRESSIONS, fishUrl, identity, TONES, TONE_HEX } from "./identity";
 
 describe("identity", () => {
   it("is the same for the same handle however it is written", () => {
@@ -29,5 +29,20 @@ describe("identity", () => {
 
   it("builds each banner pattern on the colour", () => {
     for (const pattern of ["ripple", "burst", "halftone", "crowd"] as const) expect(bannerCss("#a99cf2", pattern)).toContain("#a99cf2");
+  });
+
+  it("draws every scene on the colour, and runs it into a second one when there is one", () => {
+    for (const scene of BANNER_SCENES) {
+      expect(bannerCss("#a99cf2", scene)).toContain("#a99cf2");
+      expect(bannerCss("#a99cf2", scene, undefined, "#7fc0e3")).toContain("linear-gradient(120deg, #a99cf2 0%, #7fc0e3 100%)");
+    }
+  });
+
+  it("falls back to the plain colour for a pattern it does not know", () => {
+    expect(bannerCss("#a99cf2", "from-the-future" as never)).toBe("#a99cf2");
+  });
+
+  it("draws the two-colour choice with nothing over it", () => {
+    expect(bannerChoiceCss("duo", "#a99cf2", "#7fc0e3")).toBe("linear-gradient(120deg, #a99cf2 0%, #7fc0e3 100%)");
   });
 });

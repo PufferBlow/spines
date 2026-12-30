@@ -10,9 +10,16 @@ export const TONES = ["brass", "coral", "rose", "violet", "sky", "sage"] as cons
 export const EXPRESSIONS = ["default", "happy", "wink", "sleepy", "surprised", "grumpy"] as const;
 export const BANNER_PATTERNS = ["ripple", "burst", "halftone", "crowd"] as const;
 
+/**
+ * Banners made of the fish and bubble art. They are only ever chosen, never derived: `identity()` picks from the
+ * four above, and adding to that list would change everyone's banner.
+ */
+export const BANNER_SCENES = ["plain", "bubbles", "school", "peek", "fish", "rings"] as const;
+
 export type Tone = (typeof TONES)[number];
 export type Expression = (typeof EXPRESSIONS)[number];
 export type BannerPattern = (typeof BANNER_PATTERNS)[number];
+export type BannerScene = (typeof BANNER_SCENES)[number];
 
 export const TONE_HEX: Record<Tone, string> = {
   brass: "#e3ae4f",
@@ -67,18 +74,45 @@ export function defaultAvatarUrl(handle: string): string {
 
 const INK = "rgba(10,10,10,.12)";
 
-/** A banner background: the colour with one of four patterns, centred where the avatar overlaps it. */
-export function bannerCss(hex: string, pattern: BannerPattern, at = "14% 130%"): string {
+/** Two colours running into each other, the same way on every banner. */
+const blend = (from: string, to: string) => `linear-gradient(120deg, ${from} 0%, ${to} 100%)`;
+
+/**
+ * A banner background: the colour with a pattern or a scene over it, centred (`at`) where the avatar overlaps it.
+ * With `hex2` the colour under the pattern runs into the second one. A name this version does not know, from a
+ * newer server, is drawn as the plain colour.
+ */
+export function bannerCss(hex: string, pattern: BannerPattern | BannerScene, at = "14% 130%", hex2?: string): string {
+  const base = hex2 ? blend(hex, hex2) : hex;
+  // The solid black art is softened by a wash of the banner's own colour over it, so a name on top stays readable.
+  const wash = (percent: number) => blend(`color-mix(in srgb, ${hex} ${percent}%, transparent)`, `color-mix(in srgb, ${hex2 ?? hex} ${percent}%, transparent)`);
   switch (pattern) {
     case "ripple":
-      return `repeating-radial-gradient(circle at ${at}, transparent 0 11px, ${INK} 11px 14px), ${hex}`;
+      return `repeating-radial-gradient(circle at ${at}, transparent 0 11px, ${INK} 11px 14px), ${base}`;
     case "burst":
-      return `radial-gradient(circle at ${at}, ${hex} 0 18%, transparent 46%), repeating-conic-gradient(from 0deg at ${at}, ${INK} 0 4deg, transparent 4deg 13deg), ${hex}`;
+      return `radial-gradient(circle at ${at}, ${hex} 0 18%, transparent 46%), repeating-conic-gradient(from 0deg at ${at}, ${INK} 0 4deg, transparent 4deg 13deg), ${base}`;
     case "halftone":
-      return `radial-gradient(circle at ${at}, ${hex} 0 20%, transparent 60%), radial-gradient(circle, rgba(10,10,10,.2) 36%, transparent 40%) 0 0/9px 9px, ${hex}`;
+      return `radial-gradient(circle at ${at}, ${hex} 0 20%, transparent 60%), radial-gradient(circle, rgba(10,10,10,.2) 36%, transparent 40%) 0 0/9px 9px, ${base}`;
     case "crowd":
-      return `url(${patternUrl("tile")}) 0 0/36px 36px repeat, ${hex}`;
+      return `url(${patternUrl("tile")}) 0 0/36px 36px repeat, ${base}`;
+    case "bubbles":
+      return `url(${patternUrl("bubbles")}) center/cover no-repeat, ${base}`;
+    case "school":
+      return `${wash(78)}, url(${patternUrl("school")}) 0 0/84px 84px repeat, ${base}`;
+    case "peek":
+      return `url(${patternUrl("crop")}) right bottom/auto 150% no-repeat, ${base}`;
+    case "fish":
+      return `url(${patternUrl("fishfull")}) 92% 40%/auto 190% no-repeat, ${base}`;
+    case "rings":
+      return `${wash(80)}, url(${patternUrl("ring")}) 0 0/72px 72px repeat, ${base}`;
+    default:
+      return base;
   }
+}
+
+/** The banner for a choice, `duo` included: that one is the two colours with nothing over them. */
+export function bannerChoiceCss(pattern: BannerPattern | BannerScene | "duo", hex: string, hex2: string, at?: string): string {
+  return pattern === "duo" ? blend(hex, hex2) : bannerCss(hex, pattern, at);
 }
 
 /** The banner a handle gets by default. */
