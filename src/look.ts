@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { bannerChoiceCss, EXPRESSIONS, identity, PROFILE_TONE_HEX, PROFILE_TONES, TONES, type BannerPattern, type BannerScene, type Expression, type ProfileTone, type Tone } from "./identity";
+import { bannerChoiceCss, bannerCss, EXPRESSIONS, identity, PROFILE_TONE_HEX, PROFILE_TONES, TONES, type BannerPattern, type BannerScene, type Expression, type ProfileTone, type Tone } from "./identity";
 
 /**
  * How a person has chosen to look (the profile settings the instance stores) and what that turns
@@ -287,7 +287,8 @@ export function lookOf(
         ? `linear-gradient(180deg, ${cardTop} 0%, #161616 85%)`
         : cardTop;
   const pattern = settings.banner_pattern ?? derived.pattern;
-  const banner = bannerChoiceCss(pattern, hex, hex2, "16% 130%");
+  // A second colour someone picked shows under any pattern; one that was only derived shows where two colours are asked for.
+  const banner = pattern !== "duo" && settings.tone2 ? bannerCss(hex, pattern, "16% 130%", hex2) : bannerChoiceCss(pattern, hex, hex2, "16% 130%");
 
   const gap = `0 0 0 6px ${cardTop}`;
   const ring = settings.frame === "ring" ? `0 0 0 4px ${cardTop}, 0 0 0 8px ${hex}` : settings.frame === "bubbles" ? `0 0 0 4px ${cardTop}, 0 0 0 6px ${hex}` : settings.frame === "glow" ? `0 0 0 3px ${hex}, 0 0 22px 4px ${hex}` : gap;
