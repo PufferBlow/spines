@@ -35,6 +35,8 @@ export * from "./components/ui/toggle";
 export * from "./components/ui/tooltip";
 
 // Pieces built on them, and the ones that are Pufferblow's own.
+export * from "./components/AvatarFrame";
+export * from "./components/CardEffect";
 export * from "./components/EmptyState";
 export * from "./components/ErrorState";
 export * from "./components/HostPill";

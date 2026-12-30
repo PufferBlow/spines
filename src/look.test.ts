@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { identity } from "./identity";
-import { DEFAULT_SETTINGS, lookOf, randomSettings, settingsOf, settingsPatch } from "./look";
+import { DEFAULT_SETTINGS, LIMITS, LOOK_PRESETS, lookOf, randomSettings, safeLinkUrl, settingsOf, settingsPatch } from "./look";
 
 const ada = { username: "ada", origin_server: "chat.example", profile_settings: null };
 
@@ -48,6 +48,57 @@ describe("lookOf", () => {
   it("draws the frame as a ring in the colour", () => {
     expect(lookOf(ada, { ...DEFAULT_SETTINGS, tone: "coral", frame: "ring" }).ring).toContain("#ec8a6f");
     expect(lookOf(ada, { ...DEFAULT_SETTINGS, tone: "coral", frame: "spines" }).ringSmall).toContain("#ec8a6f");
+  });
+});
+
+describe("links", () => {
+  it("lets through web addresses only", () => {
+    expect(safeLinkUrl(" https://example.org/a ")).toBe("https://example.org/a");
+    for (const bad of ["javascript:alert(1)", "data:text/html,x", "example.org", "https://me:secret@example.org", "", 3, null, `https://example.org/${"a".repeat(LIMITS.link_url)}`]) {
+      expect(safeLinkUrl(bad), String(bad)).toBeNull();
+    }
+  });
+
+  it("drops the bad ones, shortens labels and keeps to the limit", () => {
+    const links = [{ label: "x", url: "javascript:alert(1)" }, null, ...Array.from({ length: 6 }, () => ({ label: "a".repeat(50), url: "https://example.org" }))];
+    const settings = settingsOf({ profile_settings: { links: links as never } });
+    expect(settings.links).toHaveLength(LIMITS.links);
+    expect(settings.links[0]).toEqual({ label: "a".repeat(LIMITS.link_label), url: "https://example.org/" });
+    expect(settingsOf({ profile_settings: { links: "no" as never } }).links).toEqual([]);
+  });
+
+  it("are saved whole when any of them changed", () => {
+    const next = { ...DEFAULT_SETTINGS, links: [{ label: "Site", url: "https://example.org/" }] };
+    expect(settingsPatch(DEFAULT_SETTINGS, next)).toEqual({ links: next.links });
+    expect(settingsPatch(next, { ...next, links: [...next.links] })).toEqual({});
+  });
+});
+
+describe("the choices beyond the first ones", () => {
+  it("takes a neutral colour, with a second one that differs", () => {
+    for (const tone of ["paper", "silver", "ash"] as const) {
+      const look = lookOf({ ...ada, profile_settings: { tone } });
+      expect(look.tone).toBe(tone);
+      expect(look.tone2).not.toBe(tone);
+    }
+  });
+
+  it("paints the name only when asked, and gives a row background only when asked", () => {
+    expect(lookOf(ada).namePaint).toEqual({});
+    expect(lookOf(ada).nameplate).toBeNull();
+    const look = lookOf(ada, { ...DEFAULT_SETTINGS, tone: "sky", tone2: "rose", name_effect: "gradient", nameplate: "tint" });
+    expect(look.namePaint.backgroundImage).toContain("#7fc0e3");
+    expect(look.namePaint.backgroundImage).toContain("#e59ac0");
+    expect(look.nameplate).toContain("#e59ac0");
+  });
+
+  it("has ready-made looks that are valid and set everything that shows", () => {
+    for (const { id, settings } of LOOK_PRESETS) {
+      const whole = { ...DEFAULT_SETTINGS, ...settings };
+      expect(settingsOf({ profile_settings: whole }), id).toEqual(whole);
+      for (const key of ["expression", "tone", "tone2", "frame", "card_theme", "card_effect", "banner_pattern", "name_font", "name_effect", "nameplate"]) expect(settings, id).toHaveProperty(key);
+      expect(settings, id).not.toHaveProperty("links");
+    }
   });
 });
 

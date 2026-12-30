@@ -30,6 +30,15 @@ export const TONE_HEX: Record<Tone, string> = {
   sage: "#9fcf8a",
 };
 
+/**
+ * The colours a person may choose: the six above, and three neutrals the fish also comes in. Only the
+ * six are ever derived from a handle, so this list can grow without changing anyone's colour. Darker
+ * neutrals are left out: a name written in them could not be read on the dark surfaces.
+ */
+export const PROFILE_TONES = [...TONES, "paper", "silver", "ash"] as const;
+export type ProfileTone = (typeof PROFILE_TONES)[number];
+export const PROFILE_TONE_HEX: Record<ProfileTone, string> = { ...TONE_HEX, paper: "#f2f2f2", silver: "#c4c4c4", ash: "#8c8c8c" };
+
 export interface Identity {
   expression: Expression;
   tone: Tone;
