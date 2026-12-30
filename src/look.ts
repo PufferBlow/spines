@@ -258,7 +258,7 @@ function paintOf(effect: NameEffect, hex: string, hex2: string): CSSProperties {
     case "colour":
       return { color: hex };
     case "gradient":
-      return { backgroundImage: `linear-gradient(90deg, ${hex}, ${hex2})`, backgroundClip: "text", WebkitBackgroundClip: "text", color: "transparent" };
+      return { backgroundImage: `linear-gradient(90deg, ${hex}, ${hex2})`, backgroundClip: "text", WebkitBackgroundClip: "text", color: "transparent", textDecorationColor: hex };
     case "glow":
       return { color: `color-mix(in srgb, ${hex} 45%, #ffffff)`, textShadow: `0 0 12px ${hex}` };
   }
