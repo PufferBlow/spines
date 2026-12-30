@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { identity, patternUrl, TONE_HEX, type Tone } from "../identity";
+import { fishUrl, identity, patternUrl, TONE_HEX, type Expression, type Tone } from "../identity";
 import { spaceIconStyle, spaceInitials, type SpaceIconStyle } from "../spaceIcon";
 
 const LAYOUT: Record<SpaceIconStyle, { place: string; /** Shares of the icon's size (top, right, bottom, left): a CSS percentage would follow the parent's width instead. */ pad: readonly number[]; fs: number; deco: string | null; letters: 1 | 2 | 0 }> = {
@@ -16,7 +16,7 @@ export interface SpaceIconProps {
   /** A picture, if the space has one; it replaces the default icon. */
   src?: string | null;
   /** What its owner chose for the default icon; whatever is left out comes from the id. */
-  look?: { iconStyle?: SpaceIconStyle | null; tone?: Tone | null };
+  look?: { iconStyle?: SpaceIconStyle | null; tone?: Tone | null; /** A face, drawn in place of the style. */ face?: Expression | null };
   size?: number;
   /** Corner radius; spaces are rounded squares (30% of the size) unless it is told otherwise. */
   radius?: number | string;
@@ -30,7 +30,17 @@ export function SpaceIcon({ id, name, src, look: chosen, size = 48, radius, clas
   if (src) {
     return <img src={src} alt="" draggable={false} className={`shrink-0 object-cover ${className ?? ""}`} style={box} />;
   }
-  const look = LAYOUT[chosen?.iconStyle ?? spaceIconStyle(id)];
+  const tone = chosen?.tone ?? identity(id).tone;
+  if (chosen?.face) {
+    // The fish sits on a disc of its own colour, so on a square of that colour only the face shows.
+    return (
+      <span aria-hidden="true" className={`relative block shrink-0 overflow-hidden ${className ?? ""}`} style={{ ...box, background: TONE_HEX[tone] }}>
+        <img src={fishUrl(chosen.face, tone)} alt="" draggable={false} className="absolute max-w-none" style={{ inset: "-12%", width: "124%", height: "124%" }} />
+      </span>
+    );
+  }
+  // A style from a newer server is drawn as the one the id gives.
+  const look = LAYOUT[chosen?.iconStyle ?? spaceIconStyle(id)] ?? LAYOUT[spaceIconStyle(id)];
   const text = spaceInitials(name);
   const label = look.letters === 2 ? text : look.letters === 1 ? text.slice(0, 1) : "";
   const deco = look.deco ? `url(${patternUrl(look.deco as "crop" | "ring" | "school")}) center/100% ${look.deco === "crop" ? "100%" : "auto"} no-repeat` : "none";
@@ -40,7 +50,7 @@ export function SpaceIcon({ id, name, src, look: chosen, size = 48, radius, clas
       className={`relative grid shrink-0 overflow-hidden font-display leading-none text-on-primary ${className ?? ""}`}
       style={{
         ...box,
-        background: TONE_HEX[chosen?.tone ?? identity(id).tone],
+        background: TONE_HEX[tone],
         containerType: "size",
         placeItems: look.place,
         padding: look.pad.map((share) => `${share * size}px`).join(" "),

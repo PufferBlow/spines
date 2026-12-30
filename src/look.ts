@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { bannerCss, EXPRESSIONS, identity, PROFILE_TONE_HEX, PROFILE_TONES, TONES, type BannerPattern, type Expression, type ProfileTone, type Tone } from "./identity";
+import { bannerChoiceCss, EXPRESSIONS, identity, PROFILE_TONE_HEX, PROFILE_TONES, TONES, type BannerPattern, type BannerScene, type Expression, type ProfileTone, type Tone } from "./identity";
 
 /**
  * How a person has chosen to look (the profile settings the instance stores) and what that turns
@@ -16,7 +16,7 @@ export type NameEffect = "plain" | "colour" | "gradient" | "glow";
 export type Nameplate = "none" | "tint" | "pattern";
 export type BannerFocus = "top" | "center" | "bottom";
 export type Motion = "puff" | "still";
-export type BannerChoice = BannerPattern | "duo";
+export type BannerChoice = BannerPattern | BannerScene | "duo";
 export type SectionName = "play" | "mains" | "accounts" | "badges";
 
 /** A link on the card. The address is always http or https; anything else is dropped. */
@@ -110,6 +110,12 @@ export const BANNER_CHOICES: ReadonlyArray<{ id: BannerChoice; label: string }> 
   { id: "burst", label: "Spike burst" },
   { id: "halftone", label: "Halftone" },
   { id: "crowd", label: "Fish crowd" },
+  { id: "bubbles", label: "Bubbles" },
+  { id: "school", label: "School" },
+  { id: "peek", label: "Peeking fish" },
+  { id: "fish", label: "Big fish" },
+  { id: "rings", label: "Rings" },
+  { id: "plain", label: "Plain" },
   { id: "duo", label: "Gradient" },
 ];
 export const NAME_FONTS: ReadonlyArray<{ id: NameFont; label: string }> = [
@@ -281,7 +287,7 @@ export function lookOf(
         ? `linear-gradient(180deg, ${cardTop} 0%, #161616 85%)`
         : cardTop;
   const pattern = settings.banner_pattern ?? derived.pattern;
-  const banner = pattern === "duo" ? `linear-gradient(120deg, ${hex} 0%, ${hex2} 100%)` : bannerCss(hex, pattern, pattern === "crowd" ? undefined : "16% 130%");
+  const banner = bannerChoiceCss(pattern, hex, hex2, "16% 130%");
 
   const gap = `0 0 0 6px ${cardTop}`;
   const ring = settings.frame === "ring" ? `0 0 0 4px ${cardTop}, 0 0 0 8px ${hex}` : settings.frame === "bubbles" ? `0 0 0 4px ${cardTop}, 0 0 0 6px ${hex}` : settings.frame === "glow" ? `0 0 0 3px ${hex}, 0 0 22px 4px ${hex}` : gap;
