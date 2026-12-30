@@ -10,6 +10,14 @@ const TOP_SPIKE = "M-16 6Q-11 -13 0 -27Q11 -13 16 6Z";
 const SIDE_FIN = "M-17 6Q-18 -9 -6 -20Q4 -14 17 6Z";
 const FOOT = "M-12 5Q-10 -8 1 -17Q10 -8 12 5Z";
 
+const BUBBLES = [
+  { cx: 50, cy: -45, r: 9 },
+  { cx: 66, cy: -28, r: 4.5, second: true },
+  { cx: 49, cy: -66, r: 5.5, second: true },
+  { cx: -55, cy: 38, r: 6 },
+  { cx: -66, cy: 25, r: 3.2, second: true },
+];
+
 const around = (count: number) => Array.from({ length: count }, (_, i) => (i * 360) / count);
 const at = (angle: number, radius: number) => `rotate(${angle.toFixed(1)}) translate(0 ${-radius})`;
 
@@ -55,15 +63,15 @@ export function AvatarFrame({ frame, colour, colour2, outline = "transparent" }:
         </>
       )}
       {frame === "scales" && around(18).map((angle, i) => <circle key={angle} r="10" transform={at(angle, 53)} fill={i % 2 ? colour2 : colour} />)}
-      {frame === "bubbles" && (
-        <g fill={outline} stroke={colour} strokeWidth="2.6">
-          <circle cx="50" cy="-45" r="9" />
-          <circle cx="66" cy="-28" r="4.5" stroke={colour2} />
-          <circle cx="49" cy="-66" r="5.5" stroke={colour2} />
-          <circle cx="-55" cy="38" r="6" />
-          <circle cx="-66" cy="25" r="3.2" stroke={colour2} />
-        </g>
-      )}
+      {frame === "bubbles" &&
+        // Twice: the edge that cuts them out, then the bubbles.
+        [outline, null].map((edge) => (
+          <g key={edge ?? "bubbles"} fill="none" strokeWidth={edge ? 7 : 2.6}>
+            {BUBBLES.map((b) => (
+              <circle key={b.cx} cx={b.cx} cy={b.cy} r={b.r} stroke={edge ?? (b.second ? colour2 : colour)} />
+            ))}
+          </g>
+        ))}
     </svg>
   );
 }
