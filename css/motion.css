@@ -46,6 +46,42 @@
 .pb-anim-speaking { box-shadow: 0 0 0 2px var(--pb-ring-gap, #161616), 0 0 0 4px rgb(159, 207, 138); animation: pb-ring 1.4s ease-out infinite; }
 .pb-anim-bristle { animation: pb-bristle 1.6s ease-in-out infinite; }
 
+/*
+ * What drifts over a profile card. Each piece carries --at, how far along it is (0 to 1), so with motion off it
+ * stays where it would have been instead of everything collapsing to one spot.
+ */
+@keyframes pb-bubble {
+  0% { top: 104%; transform: translateX(0); }
+  50% { transform: translateX(7px); }
+  100% { top: -8%; transform: translateX(0); }
+}
+@keyframes pb-swim {
+  0% { left: -12%; transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+  100% { left: 104%; transform: translateY(0) rotate(-3deg); }
+}
+@keyframes pb-ripple {
+  0% { transform: scale(0.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.pb-effect { opacity: 0.22; }
+.pb-anim-bubble { top: calc(104% - var(--at, 0) * 112%); animation: pb-bubble 9s linear infinite; }
+.pb-anim-swim { left: calc(var(--at, 0) * 116% - 12%); animation: pb-swim 16s linear infinite; }
+.pb-anim-ripple { transform: scale(calc(0.12 + var(--at, 0) * 0.88)); opacity: calc(1 - var(--at, 0)); animation: pb-ripple 9s linear infinite; }
+.pb-effect[data-still] > * { animation: none; }
+
+/* "Puff on hover": the avatar takes a breath and its frame spreads with it. */
+.pb-puffs { transition: transform var(--motion-puff) var(--motion-ease-puff); }
+.pb-puffs .pb-frame { transition: transform var(--motion-puff) var(--motion-ease-puff); }
+.pb-puffs:hover { transform: scale(1.07); }
+.pb-puffs:hover .pb-frame { transform: scale(1.06) rotate(6deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-puffs, .pb-puffs .pb-frame { transition: none; }
+  .pb-puffs:hover, .pb-puffs:hover .pb-frame { transform: none; }
+  .pb-anim-bubble, .pb-anim-swim, .pb-anim-ripple { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pb-anim-pop,
   .pb-anim-spike,
